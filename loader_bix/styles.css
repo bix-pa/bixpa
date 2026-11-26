@@ -1,0 +1,445 @@
+/* ==========================================================================
+   BIX Loader & Registration Success Animation
+   Continuous proportional unit --u:
+   - At 848x400 (exact reference video dimensions): 1u = 1px
+   - At 1920x906 (desktop browser viewport):        1u = 2.264px
+   ========================================================================== */
+
+:root {
+  --u: clamp(1px, min(100vw / 848, 100vh / 400), 2.35px);
+
+  --bix-lime: #ccfb56;
+  --bix-subtitle: #caf16b;
+  --bix-track: rgba(255, 255, 255, 0.21);
+  --bix-spinner-track: rgba(255, 255, 255, 0.21);
+  --bix-spinner-head: #d4f772;
+
+  --loader-overlay: rgba(0, 0, 0, 0.04);
+  --success-overlay: rgba(12, 20, 40, 0.55);
+
+  --card-bg: rgba(11, 18, 32, 0.78);
+  --card-border: rgba(255, 255, 255, 0.09);
+  --card-title: #ffffff;
+  --card-body: #dce2ee;
+
+  --check-grad-start: #0d9d67;
+  --check-grad-end: #3cdc87;
+  --check-pulse-color: #2cd17e;
+
+  --loader-fill-duration: 5000ms;
+  --check-cycle-duration: 2200ms;
+}
+
+@media (max-width: 520px) {
+  :root {
+    --u: clamp(1.3px, 100vw / 260, 1.75px);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #000000;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Liberation Sans", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.svg-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Background Video Stage
+   ========================================================================== */
+
+.hero-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background-color: #000000;
+}
+
+.hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background-color: var(--loader-overlay);
+  transition: background-color 180ms ease;
+}
+
+body.phase-success .hero-overlay {
+  background-color: var(--success-overlay);
+}
+
+/* ==========================================================================
+   Shared Screen Layer
+   ========================================================================== */
+
+.stage-main {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+}
+
+.screen {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.screen[hidden] {
+  display: none;
+}
+
+/* ==========================================================================
+   Phase 1: Loader Screen
+   ========================================================================== */
+
+.screen--loader {
+  user-select: none;
+}
+
+.loader-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translateY(calc(1.5 * var(--u)));
+}
+
+.loader-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(4.8 * var(--u));
+  margin-bottom: calc(19 * var(--u));
+}
+
+.bix-mark {
+  width: calc(20 * var(--u));
+  height: calc(20 * var(--u));
+  display: block;
+  flex-shrink: 0;
+}
+
+.bix-wordmark {
+  width: calc(29 * var(--u));
+  height: calc(11.6 * var(--u));
+  display: block;
+  flex-shrink: 0;
+}
+
+.loader-subtitle {
+  color: var(--bix-subtitle);
+  font-size: calc(9.9 * var(--u));
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: calc(0.06 * var(--u));
+  text-align: center;
+  white-space: nowrap;
+  margin-bottom: calc(4.5 * var(--u));
+}
+
+.progress-track {
+  width: calc(179 * var(--u));
+  height: calc(8.2 * var(--u));
+  border-radius: 9999px;
+  background-color: var(--bix-track);
+  overflow: hidden;
+  margin-bottom: calc(28 * var(--u));
+}
+
+.progress-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: 9999px;
+  background-color: var(--bix-lime);
+  will-change: width;
+}
+
+body.phase-loader .progress-fill.is-animating {
+  animation: bix-progress-fill var(--loader-fill-duration) ease-in-out forwards;
+}
+
+.loader-spinner {
+  width: calc(21.5 * var(--u));
+  height: calc(21.5 * var(--u));
+  border-radius: 50%;
+  border: calc(1.85 * var(--u)) solid var(--bix-spinner-track);
+  border-top-color: var(--bix-spinner-head);
+  animation: bix-spin 1s linear infinite;
+  will-change: transform;
+}
+
+.loader-footer-brand {
+  position: fixed;
+  left: 50%;
+  bottom: calc(5 * var(--u));
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: calc(3.2 * var(--u));
+}
+
+.bix-mark--sm {
+  width: calc(13.5 * var(--u));
+  height: calc(13.5 * var(--u));
+}
+
+.bix-wordmark--sm {
+  width: calc(19.5 * var(--u));
+  height: calc(7.8 * var(--u));
+}
+
+/* ==========================================================================
+   Phase 2: Registration Success Modal
+   ========================================================================== */
+
+.success-card {
+  width: calc(200 * var(--u));
+  height: calc(181 * var(--u));
+  padding: calc(16.5 * var(--u)) calc(14 * var(--u)) calc(13 * var(--u));
+  border-radius: calc(8.5 * var(--u));
+  background-color: var(--card-bg);
+  border: 1px solid var(--card-border);
+  box-shadow: 0 calc(8 * var(--u)) calc(24 * var(--u)) rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(calc(10 * var(--u)));
+  -webkit-backdrop-filter: blur(calc(10 * var(--u)));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  outline: none;
+  user-select: text;
+}
+
+.success-badge-wrap {
+  position: relative;
+  width: calc(44.5 * var(--u));
+  height: calc(44.5 * var(--u));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: calc(14 * var(--u));
+  flex-shrink: 0;
+}
+
+.success-pulse {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background-color: var(--check-pulse-color);
+  opacity: 0;
+  transform: scale(1);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.success-badge {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: linear-gradient(45deg, var(--check-grad-start) 0%, var(--check-grad-end) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 calc(2 * var(--u)) calc(10 * var(--u)) rgba(13, 157, 103, 0.28);
+  will-change: transform;
+}
+
+.success-check-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.success-check-path {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  opacity: 0;
+}
+
+/* Synchronized 2.20s infinite loop when success screen is active */
+body.phase-success .success-badge {
+  animation: bix-badge-scale var(--check-cycle-duration) ease-in-out infinite;
+}
+
+body.phase-success .success-pulse {
+  animation: bix-pulse-ring var(--check-cycle-duration) ease-out infinite;
+}
+
+body.phase-success .success-check-path {
+  animation: bix-check-draw var(--check-cycle-duration) ease-in-out infinite;
+}
+
+.success-title {
+  color: var(--card-title);
+  font-size: calc(8.9 * var(--u));
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: calc(-0.04 * var(--u));
+  margin-bottom: calc(2.8 * var(--u));
+}
+.second-title {
+  color: var(--card-body);
+  font-size: calc(8 * var(--u));
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: calc(-0.04 * var(--u));
+  margin-bottom: calc(2.8 * var(--u));
+}
+
+.success-message {
+  color: var(--card-body);
+  font-size: calc(7.15 * var(--u));
+  font-weight: 500;
+  line-height: 1.38;
+  max-width: calc(168 * var(--u));
+}
+
+/* ==========================================================================
+   Keyframes
+   ========================================================================== */
+
+@keyframes bix-progress-fill {
+  0% {
+    width: 0%;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+@keyframes bix-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* 2.20s cycle calibrated frame-by-frame to f0157..f0225 */
+@keyframes bix-badge-scale {
+  0%, 14% {
+    transform: scale(1);
+  }
+  32%, 82% {
+    transform: scale(1.072);
+  }
+  96%, 100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes bix-pulse-ring {
+  0%, 16% {
+    transform: scale(1);
+    opacity: 0;
+  }
+  24% {
+    transform: scale(1.1);
+    opacity: 0.38;
+  }
+  45% {
+    transform: scale(1.42);
+    opacity: 0.17;
+  }
+  62% {
+    transform: scale(1.52);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.52);
+    opacity: 0;
+  }
+}
+
+@keyframes bix-check-draw {
+  0%, 13% {
+    stroke-dashoffset: 100;
+    opacity: 0;
+  }
+  15% {
+    stroke-dashoffset: 96;
+    opacity: 1;
+  }
+  33% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  87% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  97% {
+    stroke-dashoffset: 100;
+    opacity: 1;
+  }
+  98%, 100% {
+    stroke-dashoffset: 100;
+    opacity: 0;
+  }
+}
+
+@media (max-width: 520px) {
+  .loader-subtitle {
+    white-space: normal;
+    max-width: 88vw;
+  }
+
+  .progress-track {
+    width: min(calc(179 * var(--u)), 82vw);
+  }
+
+  .success-card {
+    width: min(calc(200 * var(--u)), 90vw);
+    height: auto;
+    min-height: calc(181 * var(--u));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader-spinner,
+  body.phase-success .success-badge,
+  body.phase-success .success-pulse,
+  body.phase-success .success-check-path {
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+  }
+
+  body.phase-success .success-check-path {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}

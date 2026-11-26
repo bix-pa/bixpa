@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BIX — Sincronización</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="phase-loader">
+  <!-- Reusable Brand Vector Symbols -->
+  <svg class="svg-defs" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="bix-mark-symbol" viewBox="0 0 100 100">
+        <!-- Top-Left rounded quadrant sector -->
+        <path
+          d="M 48 2 A 48 48 0 0 0 2 48 L 39 48 Q 48 48 48 39 Z"
+          fill="var(--bix-lime)"
+        />
+        <!-- Bottom-Right rounded quadrant sector -->
+        <path
+          d="M 52 98 A 48 48 0 0 0 98 52 L 61 52 Q 52 52 52 61 Z"
+          fill="var(--bix-lime)"
+        />
+        <!-- Top-Right full almond petal -->
+        <path
+          d="M 52 2.5 A 48 48 0 0 1 97.5 48 C 72 47.5 52.5 28 52 2.5 Z"
+          fill="var(--bix-lime)"
+        />
+        <!-- Bottom-Left full almond petal -->
+        <path
+          d="M 48 97.5 A 48 48 0 0 1 2.5 52 C 28 52.5 47.5 72 48 97.5 Z"
+          fill="var(--bix-lime)"
+        />
+      </symbol>
+
+      <symbol id="bix-wordmark-symbol" viewBox="0 0 144 52">
+        <!-- Geometric squared B -->
+        <path
+          fill-rule="evenodd"
+          clip-rule="evenodd"
+          d="M 0 1 H 41 C 48.5 1 53 4.8 53 11.8 V 18.2 C 53 21.8 50.8 24.4 47.2 25.5 C 51.4 26.8 54 29.8 54 34.2 V 40.2 C 54 47.2 49.2 51 41.5 51 H 0 V 1 Z M 11.5 10.5 V 21 H 38.5 C 40.8 21 42 19.6 42 17.3 V 14.2 C 42 11.9 40.8 10.5 38.5 10.5 H 11.5 Z M 11.5 30 V 41.5 H 39 C 41.4 41.5 42.8 40 42.8 37.6 V 33.9 C 42.8 31.5 41.4 30 39 30 H 11.5 Z"
+          fill="#ffffff"
+        />
+        <!-- Thick geometric I -->
+        <rect x="64" y="1" width="12.5" height="50" fill="#ffffff" />
+        <!-- Wide geometric X -->
+        <path
+          d="M 86 1 H 100.5 L 115 20 L 129.5 1 H 144 L 122.5 26 L 144 51 H 129.5 L 115 32 L 100.5 51 H 86 L 107.5 26 L 86 1 Z"
+          fill="#ffffff"
+        />
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- Background Hero Video -->
+  <div class="hero-stage" aria-hidden="true">
+    <video
+      id="hero-video"
+      class="hero-video"
+      src="hero.compressed.mp4"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="auto"
+    ></video>
+    <div class="hero-overlay"></div>
+  </div>
+
+  <main class="stage-main">
+    <!-- Phase 1: Loader View -->
+    <section
+      id="loader-screen"
+      class="screen screen--loader"
+      aria-live="polite"
+      aria-busy="true"
+      aria-label="Sincronizando cuenta"
+    >
+      <div class="loader-center">
+        <div class="loader-brand" aria-label="BIX">
+          <svg class="bix-mark" aria-hidden="true">
+            <use href="#bix-mark-symbol" />
+          </svg>
+          <svg class="bix-wordmark" aria-hidden="true">
+            <use href="#bix-wordmark-symbol" />
+          </svg>
+        </div>
+
+        <p class="loader-subtitle">Gracias por sincronizar su cuenta Outlook - Bix...</p>
+
+        <div
+          class="progress-track"
+          role="progressbar"
+          aria-label="Sincronizando cuenta"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+        >
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+
+        <div class="loader-spinner" role="status" aria-label="Cargando"></div>
+      </div>
+
+      <footer class="loader-footer-brand" aria-label="BIX">
+        <svg class="bix-mark bix-mark--sm" aria-hidden="true">
+          <use href="#bix-mark-symbol" />
+        </svg>
+        <svg class="bix-wordmark bix-wordmark--sm" aria-hidden="true">
+          <use href="#bix-wordmark-symbol" />
+        </svg>
+      </footer>
+    </section>
+
+    <!-- Phase 2: Success Check View -->
+    <section
+      id="success-screen"
+      class="screen screen--success"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="success-title"
+      aria-describedby="success-message"
+      hidden
+    >
+      <div id="success-card" class="success-card" tabindex="-1">
+        <div class="success-badge-wrap">
+          <span class="success-pulse" aria-hidden="true"></span>
+          <div class="success-badge" aria-hidden="true">
+            <svg class="success-check-svg" viewBox="0 0 46 46" fill="none">
+              <path
+                class="success-check-path"
+                d="M 17.5 23.4 L 21.1 27.0 L 28.5 19.5"
+                pathLength="100"
+                stroke="#ffffff"
+                stroke-width="2.45"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </div>
+        </div>
+
+        <h1 id="success-title" class="success-title" style="color: #35c47b; margin-bottom: 15px; font-size: 20px;">¡FELICIDADES!</h1>
+        <h3 id="success-title" class="second-title" style="font-size: 19px;">¡Registro exitoso!</h3>
+        <p id="success-message" class="success-message" style="font-size: 13px;">
+          Gracias por completar los pasos en Bix. Con esta gestión, podrás obtener un mayor rendimiento del 17.8% en 2 meses. En los próximos días recibirás las notificaciones correspondientes a través de tu correo electrónico.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
